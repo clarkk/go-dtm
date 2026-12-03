@@ -65,10 +65,6 @@ func (s DB_query) Query_row(q sqlc.SQL, scan []any) (empty bool, err error){
 	return s.tx.Query_row(q, scan)
 }
 
-func (s DB_query) Query_row_lock_for_update(q *sqlc.Select_query, scan []any) (empty bool, err error){
-	return s.tx.Query_row(q.Lock_for_update(), scan)
-}
-
 func (s DB_query) Fetch(q sqlc.SQL, scan func(rows *sql.Rows) error) error {
 	rows, err := s.tx.Query(q)
 	if err != nil {
