@@ -70,6 +70,7 @@ func (m *Model_table) Update_limit_max(limit *api.Limit) error {
 	return nil
 }
 
+//	MUST BE REMOVED!
 func (m *Model_table) Update_exists(fn exists_func, id uint64) error {
 	exists, err := fn(id)
 	if err != nil {
@@ -81,6 +82,7 @@ func (m *Model_table) Update_exists(fn exists_func, id uint64) error {
 	return nil
 }
 
+//	MUST BE REMOVED!
 func (m *Model_table) Delete_exists(fn delete_func, id uint64) error {
 	empty, err := fn(id)
 	if empty {
@@ -89,7 +91,7 @@ func (m *Model_table) Delete_exists(fn delete_func, id uint64) error {
 	return err
 }
 
-func (m *Model_table) Delete_locked(locked *dtm.Locked_delete) error {
+func (m *Model_table) Delete_locked(locked *Locked_delete) error {
 	empty, err := locked.Delete()
 	if empty {
 		return ErrNotFound
