@@ -44,16 +44,12 @@ func (s DB_query) Lock_delete(id uint64, fields []string, where *sqlc.Where_clau
 	return &Locked_delete{delete: entry}, nil
 }
 
-func (l *Locked_update) Id() uint64 {
-	return l.update.id
-}
-
-func (l *Locked_update) Update(fields sqlc.Map) error {
+func (l *Locked_update) Update(fields sqlc.Map) (uint64, error){
 	if l == nil || l.update.resource == "" {
-		return errors.New("Invalid locked update entry")
+		return 0, errors.New("Invalid locked update entry")
 	}
 	entry := &l.update
-	return entry.db.tx.Update(
+	return l.update.id, entry.db.tx.Update(
 		sqlc.Update_id(entry.resource, entry.id).
 		Fields(fields).
 		Where(entry.where))
