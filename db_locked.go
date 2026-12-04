@@ -18,6 +18,7 @@ type (
 		db			DB_query
 		id			uint64
 		resource	string
+		where		*sqlc.Where_clause
 	}
 )
 
@@ -43,7 +44,7 @@ func (s DB_query) Lock_delete(id uint64, fields []string, where *sqlc.Where_clau
 	return &Locked_delete{delete: entry}, nil
 }
 
-func (l *Locked_update) Update(fields sqlc.Map, where *sqlc.Where_clause) error {
+func (l *Locked_update) Update(fields sqlc.Map) error {
 	if l == nil || l.update.resource == "" {
 		return errors.New("Invalid locked update entry")
 	}
@@ -51,17 +52,17 @@ func (l *Locked_update) Update(fields sqlc.Map, where *sqlc.Where_clause) error 
 	return entry.db.tx.Update(
 		sqlc.Update_id(entry.resource, entry.id).
 		Fields(fields).
-		Where(where))
+		Where(entry.where))
 }
 
-func (l *Locked_delete) Delete(where *sqlc.Where_clause) (empty bool, err error){
+func (l *Locked_delete) Delete() (empty bool, err error){
 	if l == nil || l.delete.resource == "" {
 		return false, errors.New("Invalid locked delete entry")
 	}
 	entry := &l.delete
 	return entry.db.tx.Delete(
 		sqlc.Delete_id(entry.resource, entry.id).
-		Where(where))
+		Where(entry.where))
 }
 
 func (s DB_query) query_row_locked(id uint64, fields []string, where *sqlc.Where_clause, scan []any) (locked locked_entry, empty bool, err error){
@@ -76,6 +77,7 @@ func (s DB_query) query_row_locked(id uint64, fields []string, where *sqlc.Where
 		db:			s,
 		id:			id,
 		resource:	s.Resource(),
+		where:		where,
 	}
 	return
 }
