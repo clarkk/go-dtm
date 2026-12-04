@@ -47,7 +47,6 @@ func (s *Locked_update) Update(fields sqlc.Map, where *sqlc.Where_clause) error 
 	if s == nil || s.update.resource == "" {
 		return errors.New("Invalid locked update entry")
 	}
-	
 	entry := &s.update
 	return entry.db.tx.Update(
 		sqlc.Update_id(entry.resource, entry.id).
@@ -59,7 +58,6 @@ func (s *Locked_delete) Delete(where *sqlc.Where_clause) (empty bool, err error)
 	if s == nil || s.delete.resource == "" {
 		return false, errors.New("Invalid locked delete entry")
 	}
-	
 	entry := &s.delete
 	return entry.db.tx.Delete(
 		sqlc.Delete_id(entry.resource, entry.id).
