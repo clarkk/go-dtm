@@ -89,6 +89,14 @@ func (m *Model_table) Delete_exists(fn delete_func, id uint64) error {
 	return err
 }
 
+func (m *Model_table) Delete_locked(locked *dtm.Locked_delete) error {
+	empty, err := locked.Delete()
+	if empty {
+		return ErrNotFound
+	}
+	return err
+}
+
 func (m *Model_table) Parse_etag(s string) uint32 {
 	i, err := strconv.ParseUint(s, 10, 32)
 	if err != nil {
