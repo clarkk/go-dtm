@@ -11,7 +11,8 @@ import (
 type (
 	Model_table struct {
 		model_base
-		update_method 	bool
+		locked_update	*Locked_update
+		update_method 	bool	//	MUST BE REMOVED!
 		limit_max		uint8
 		children		bool
 	}
@@ -46,12 +47,17 @@ func Equal_ptr[T comparable](a, b *T) bool {
 	return *a == *b
 }
 
+//	MUST BE REMOVED!
 func (m *Model_table) Set_update_method(){
 	m.update_method = true
 }
 
+func (m *Model_table) Locked_update(locked_update *Locked_update){
+	m.locked_update = locked_update
+}
+
 func (m *Model_table) Update_method() bool {
-	return m.update_method
+	return m.locked_update != nil
 }
 
 func (m *Model_table) Children(a *api.Request) bool {
@@ -81,6 +87,8 @@ func (m *Model_table) Update_exists(fn exists_func, id uint64) error {
 	}
 	return nil
 }
+
+//	MUST BE REMOVED! exists_func and delete_func ??
 
 //	MUST BE REMOVED!
 func (m *Model_table) Delete_exists(fn delete_func, id uint64) error {
