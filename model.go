@@ -99,8 +99,8 @@ func (m *Model_table) Delete_exists(fn delete_func, id uint64) error {
 	return err
 }
 
-func (m *Model_table) Delete_locked(locked *Locked_delete) error {
-	empty, err := locked.Delete()
+func (m *Model_table) Delete_locked(locked_entry *Locked_delete) error {
+	empty, err := locked_entry.Delete()
 	if empty {
 		return ErrNotFound
 	}
