@@ -91,6 +91,10 @@ func (m *Model_table) Delete_exists(fn delete_func, id uint64) error {
 	return err
 }
 
+func (m *Model_table) Update_locked(locked *Locked_update, fields sqlc.Map) error {
+	return locked.Update(fields)
+}
+
 func (m *Model_table) Delete_locked(locked *Locked_delete) error {
 	empty, err := locked.Delete()
 	if empty {
