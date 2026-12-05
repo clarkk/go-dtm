@@ -22,8 +22,8 @@ type (
 	}
 )
 
-func (s DB_query) Lock_update(id uint64, fields []string, where *sqlc.Where_clause, scan []any) (*Locked_update, error){
-	entry, empty, err := s.query_row_locked(id, fields, where, scan)
+func (s DB_query) Lock_update(id uint64, fields []string, joins dtm.Joins, where *sqlc.Where_clause, scan []any) (*Locked_update, error){
+	entry, empty, err := s.query_row_locked(id, fields, joins, where, scan)
 	if empty {
 		return nil, nil
 	}
@@ -33,8 +33,8 @@ func (s DB_query) Lock_update(id uint64, fields []string, where *sqlc.Where_clau
 	return &Locked_update{update: entry}, nil
 }
 
-func (s DB_query) Lock_delete(id uint64, fields []string, where *sqlc.Where_clause, scan []any) (*Locked_delete, error){
-	entry, empty, err := s.query_row_locked(id, fields, where, scan)
+func (s DB_query) Lock_delete(id uint64, fields []string, joins dtm.Joins, where *sqlc.Where_clause, scan []any) (*Locked_delete, error){
+	entry, empty, err := s.query_row_locked(id, fields, joins, where, scan)
 	if empty {
 		return nil, nil
 	}
@@ -65,14 +65,14 @@ func (l *Locked_delete) Delete() (empty bool, err error){
 		Where(entry.where))
 }
 
-func (s DB_query) query_row_locked(id uint64, fields []string, where *sqlc.Where_clause, scan []any) (locked locked_entry, empty bool, err error){
+func (s DB_query) query_row_locked(id uint64, fields []string, joins dtm.Joins, where *sqlc.Where_clause, scan []any) (locked locked_entry, empty bool, err error){
 	if len(fields) == 0 {
 		var ignore uint64
 		fields	= []string{"id"}
 		scan	= []any{&ignore}
 	}
 	
-	q := s.Select_query_id(id, fields, nil).
+	q := s.Select_query_id(id, fields, joins).
 		Where(where).
 		Lock_for_update()
 	empty, err = s.Query_row(q, scan)
