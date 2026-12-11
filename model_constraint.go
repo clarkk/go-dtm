@@ -4,7 +4,7 @@ import "net/http"
 
 type (
 	Constraints struct{
-		constraints []constraint
+		constraints	[]constraint
 	}
 	
 	env_lang_error interface {
@@ -16,6 +16,8 @@ type (
 		id			uint64
 		error_key	string
 	}
+	
+	exists_func		func(id uint64) (exists bool, err error)
 )
 
 func NewConstraints() *Constraints {
