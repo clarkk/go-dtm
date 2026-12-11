@@ -13,7 +13,6 @@ type (
 	
 	constraint struct {
 		fn			exists_func
-		id			uint64
 		error_key	string
 	}
 	
@@ -24,14 +23,17 @@ func NewConstraints() *Constraints {
 	return &Constraints{}
 }
 
-func (c *Constraints) Add(fn exists_func, id uint64, error_key string) *Constraints {
-	c.constraints = append(c.constraints, constraint{fn, id, error_key})
+func (c *Constraints) Add(fn exists_func, error_key string) *Constraints {
+	c.constraints = append(c.constraints, constraint{
+		fn:			fn,
+		error_key:	error_key,
+	})
 	return c
 }
 
-func (c *Constraints) Exec(m env_lang_error) error {
+func (c *Constraints) Exec(id uint64, m env_lang_error) error {
 	for _, constraint := range c.constraints {
-		exists, err := constraint.fn(constraint.id)
+		exists, err := constraint.fn(id)
 		if err != nil {
 			return err
 		}
