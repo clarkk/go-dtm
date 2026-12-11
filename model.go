@@ -12,7 +12,6 @@ type (
 	Model_table struct {
 		model_base
 		locked_update	*Locked_update
-		update_method 	bool	//	MUST BE REMOVED!
 		limit_max		uint8
 		children		bool
 	}
@@ -31,7 +30,8 @@ type (
 		endpoint		string
 		names 			Names
 	}
-
+	
+	//	MUST BE REMOVED! exists_func and delete_func ??
 	exists_func			func(id uint64) (exists bool, err error)
 	delete_func			func(id uint64) (empty bool, err error)
 )
@@ -45,11 +45,6 @@ func Equal_ptr[T comparable](a, b *T) bool {
 		return false
 	}
 	return *a == *b
-}
-
-//	MUST BE REMOVED!
-func (m *Model_table) Set_update_method(){
-	m.update_method = true
 }
 
 func (m *Model_table) Locked_update(locked_update *Locked_update){
@@ -74,29 +69,6 @@ func (m *Model_table) Update_limit_max(limit *api.Limit) error {
 	}
 	limit.Limit_max(m.limit_max)
 	return nil
-}
-
-//	MUST BE REMOVED!
-func (m *Model_table) Update_exists(fn exists_func, id uint64) error {
-	exists, err := fn(id)
-	if err != nil {
-		return err
-	}
-	if !exists {
-		return ErrNotFound
-	}
-	return nil
-}
-
-//	MUST BE REMOVED! exists_func and delete_func ??
-
-//	MUST BE REMOVED!
-func (m *Model_table) Delete_exists(fn delete_func, id uint64) error {
-	empty, err := fn(id)
-	if empty {
-		return ErrNotFound
-	}
-	return err
 }
 
 func (m *Model_table) Delete_locked(locked_entry *Locked_delete) error {
