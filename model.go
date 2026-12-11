@@ -30,10 +30,6 @@ type (
 		endpoint		string
 		names 			Names
 	}
-	
-	//	MUST BE REMOVED! exists_func and delete_func ??
-	exists_func			func(id uint64) (exists bool, err error)
-	//delete_func			func(id uint64) (empty bool, err error)
 )
 
 //	Check if two pointers are equal (have the same value or nil)
