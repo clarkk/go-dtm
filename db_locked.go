@@ -65,6 +65,10 @@ func (l *Locked_delete) Delete() (empty bool, err error){
 		Where(entry.where))
 }
 
+func (l *locked_entry) Id() uint64 {
+	return l.id
+}
+
 func (s DB_query) query_row_locked(id uint64, fields []string, joins Joins, where *sqlc.Where_clause, scan []any) (locked locked_entry, empty bool, err error){
 	if len(fields) == 0 {
 		var ignore uint64
