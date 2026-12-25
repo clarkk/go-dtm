@@ -1,10 +1,11 @@
 package dtm
 
 type Build_schema struct {
-	Resource	string
-	Enums		Enums
-	Public		bool
-	Env_access	[]string
+	Resource		string
+	Enums			Enums
+	Enums_extension	map[string]Enums
+	Public			bool
+	Env_access		[]string
 }
 
 func (b Build_schema) Build() schema {
