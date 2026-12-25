@@ -13,8 +13,9 @@ type (
 	}
 	
 	schema_base struct {
-		resource	string
-		enums		Enums
+		resource		string
+		enums			Enums
+		enums_extension	map[string]Enums
 	}
 )
 
@@ -36,6 +37,13 @@ func (m schema_base) Enum_values(field string) []string {
 
 func (m schema_base) Enums() Enums {
 	return maps.Clone(m.enums)
+}
+
+func (b schema_base) with_extension(extension string) schema_base {
+	if enums, exists := b.enums_extension[extension]; exists {
+		b.enums = b.enums.Merge(enums)
+	}
+	return b
 }
 
 func (m schema) Base() schema_base {

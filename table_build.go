@@ -11,8 +11,9 @@ type Build_schema struct {
 func (b Build_schema) Build() schema {
 	return schema{
 		schema_base: schema_base{
-			resource:	b.Resource,
-			enums:		b.Enums,
+			resource:			b.Resource,
+			enums:				b.Enums,
+			enums_extension:	b.Enums_extension,
 		},
 		public:			b.Public,
 		env_access:		b.Env_access,

@@ -17,6 +17,7 @@ type Build_model_table struct {
 }
 
 func (b Build_model_table) Build() Model_table {
+	b.Schema.schema_base = b.Schema.with_extension(b.Table_extension)
 	return Model_table{
 		model_base: model_base{
 			Env_context: 	Env_context{

@@ -18,7 +18,7 @@ func (b Build_db_query) Build() DB_query {
 			tx:				b.Tx,
 			env:			b.Env,
 		},
-		schema_base:		b.Base,
+		schema_base:		b.Base.with_extension(b.Table_extension),
 		table_extension:	b.Table_extension,
 	}
 }
