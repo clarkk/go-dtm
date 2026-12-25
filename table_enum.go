@@ -1,6 +1,9 @@
 package dtm
 
-import "slices"
+import (
+	"maps"
+	"slices"
+)
 
 type (
 	Enums			map[string]Enum
@@ -21,6 +24,18 @@ func NewEnum(values []string, unsets Enum_unsets) Enum {
 		values: values,
 		unsets: unsets,
 	}
+}
+
+func (e Enum) With_unsets(unsets Enum_unsets) Enum {
+	e.unsets = unsets
+	return e
+}
+
+func (m Enums) Merge(extension Enums) Enums {
+	result := make(Enums, len(m) + len(extension))
+	maps.Copy(result, m)
+	maps.Copy(result, extension)
+	return result
 }
 
 func (m Enums) Enum_values(field string) []string {
