@@ -34,6 +34,14 @@ func (f Features) Value() (driver.Value, error){
 	return string(data), nil
 }
 
+func (f Features) Strings() []string {
+	values := make([]string, len(f))
+	for i, v := range f {
+		values[i] = string(v)
+	}
+	return values
+}
+
 func (f *Features) Scan(src any) error {
 	var data []byte
 	switch v := src.(type) {
