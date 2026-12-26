@@ -2,6 +2,7 @@ package dtm
 
 import (
 	"fmt"
+	"maps"
 	"slices"
 	"encoding/json/v2"
 	"database/sql/driver"
@@ -9,7 +10,13 @@ import (
 
 type (
 	Feature		string
+	
 	Features	[]Feature
+	
+	Feature_rules struct {
+		Required	Feature
+		Fields		map[string]Feature
+    }
 )
 
 func (f Features) Enabled(v Feature) bool {
@@ -35,7 +42,27 @@ func (f *Features) Scan(src any) error {
 	case string:
 	    data = []byte(v)
 	default:
-	    return fmt.Errorf("invalid features type: %T", src)
+	    return fmt.Errorf("Invalid features type: %T", src)
 	}
 	return json.Unmarshal(data, f)
+}
+
+func (r Feature_rules) Enabled(features Features) bool {
+	return r.Required == "" || features.Enabled(r.Required)
+}
+
+func (r Feature_rules) Field_enabled(field string, features Features) bool {
+	f, exists := r.Fields[field]
+	return !exists || features.Enabled(f)
+}
+
+func (r Feature_rules) Merge(extension Feature_rules) Feature_rules {
+	fields := make(map[string]Feature, len(r.Fields) + len(extension.Fields))
+	maps.Copy(fields, r.Fields)
+	maps.Copy(fields, extension.Fields)
+	if extension.Required != "" {
+		r.Required = extension.Required
+	}
+	r.Fields = fields
+	return r
 }
