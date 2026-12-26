@@ -96,10 +96,32 @@ func (m *model_base) Base() *model_base {
 }
 
 func (m *model_base) Public_access(a *api.Request) bool {
-	if !m.Public() || !m.env_access() {
+	if !m.Public() {
 		a.Error(http.StatusForbidden, nil)
 		return false
 	}
+	
+	//	Env access
+	env_access := m.schema.env_access
+	if env_access == nil {
+		a.Error(http.StatusForbidden, nil)
+		return false
+	}
+	env_data := m.env.Data()
+	for _, key := range env_access {
+		if val, ok := env_data[key].(uint64); !ok || val == 0 {
+			a.Error(http.StatusForbidden, nil)
+			return false
+		}
+	}
+	
+	//	Enabled features
+	features, _ := env_data["features"].([]string)
+	if !m.Feature_enabled(features) {
+		a.Error(http.StatusForbidden, nil)
+		return false
+	}
+	
 	return true
 }
 
@@ -124,18 +146,4 @@ func (m *model_base) Env_lang_field(field string) string {
 
 func (m *model_base) Env_lang_error(key string, replace map[string]any) error {
 	return m.env.Lang_error(key, replace)
-}
-
-func (m *model_base) env_access() bool {
-	env_access := m.schema.env_access
-	if env_access == nil {
-		return false
-	}
-	env_data := m.env.Data()
-	for _, key := range env_access {
-		if val, ok := env_data[key].(uint64); !ok || val == 0 {
-			return false
-		}
-	}
-	return true
 }
