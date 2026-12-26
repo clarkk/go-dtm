@@ -116,8 +116,8 @@ func (m *model_base) Public_access(a *api.Request) bool {
 	}
 	
 	//	Enabled features
-	features, _ := env_data["features"].([]string)
-	if !m.Feature_enabled(features) {
+	features, ok := env_data["features"].([]string)
+	if !ok || !m.Feature_enabled(features) {
 		a.Error(http.StatusForbidden, nil)
 		return false
 	}
