@@ -43,11 +43,11 @@ func (m schema_base) Enums() Enums {
 	return maps.Clone(m.enums)
 }
 
-func (m schema_base) Feature_enabled(features Features) bool {
+func (m schema_base) Feature_enabled(features []string) bool {
 	return m.features.Enabled(features)
 }
 
-func (m schema_base) Feature_field_enabled(field string, features Features) bool {
+func (m schema_base) Feature_field_enabled(field string, features []string) bool {
 	return m.features.Field_enabled(field, features)
 }
 

@@ -55,13 +55,13 @@ func (f *Features) Scan(src any) error {
 	return json.Unmarshal(data, f)
 }
 
-func (r Feature_rules) Enabled(features Features) bool {
-	return r.Required == "" || features.Enabled(r.Required)
+func (r Feature_rules) Enabled(features []string) bool {
+	return r.Required == "" || slices.Contains(features, string(r.Required))
 }
 
-func (r Feature_rules) Field_enabled(field string, features Features) bool {
+func (r Feature_rules) Field_enabled(field string, features []string) bool {
 	f, exists := r.Fields[field]
-	return !exists || features.Enabled(f)
+	return !exists || slices.Contains(features, string(f))
 }
 
 func (r Feature_rules) Merge(extension Feature_rules) Feature_rules {
