@@ -38,7 +38,7 @@ func (c *Constraints) Exec(id uint64, m env_lang_error) error {
 			return err
 		}
 		if exists {
-			return NewError(http.StatusBadRequest, m.Env_lang_error(constraint.error_key, nil))
+			return NewError(http.StatusConflict, m.Env_lang_error(constraint.error_key, nil))
 		}
 	}
 	return nil
