@@ -154,11 +154,15 @@ func (m *Validate) Error_code_hyphen(field string, s *string) *errin.Lang {
 }
 
 func (m *Validate) Error_code_chars(field string, s *string) *errin.Lang {
+	return m.Error_table_code_chars(m.Resource(), field, s)
+}
+
+func (m *Validate) Error_table_code_chars(table, field string, s *string) *errin.Lang {
 	m.Field_code(s)
 	if err := m.Error_empty(field, s); err != nil {
 		return err
 	}
-	if err := m.Error_maxlength(field, s); err != nil {
+	if err := m.Error_table_maxlength(table, field, s); err != nil {
 		return err
 	}
 	if !re_alphanum_chars.MatchString(*s) {
